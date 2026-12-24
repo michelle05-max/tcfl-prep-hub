@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>華語備課系統整合入口</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --accent: #1d5c4b;
+      --border: #e3e6e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.85rem; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .toolbar {
+      max-width: 1080px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button.filter {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.filter.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 1080px;
+      margin: 20px auto 56px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eef3f0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    footer {
+      max-width: 1080px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>華語備課系統整合首頁</h1>
+    <p class="subtitle">整合基礎教學工具與進階 L2 輔助模組（GitHub Pages × Streamlit Cloud）</p>
+  </header>
+
+  <div class="toolbar" role="group" aria-label="工具分類篩選">
+    <button class="filter active" data-filter="all">全部工具</button>
+    <button class="filter" data-filter="core">基礎必備</button>
+    <button class="filter" data-filter="adv">進階自創</button>
+    <button class="filter" data-filter="html">HTML</button>
+    <button class="filter" data-filter="streamlit">Streamlit</button>
+  </div>
+
+  <main id="grid"></main>
+
+  <footer>
+    本入口頁不包含個人識別資訊；各工具於獨立分頁開啟。
+  </footer>
+
+  <script>
+    const tools = [
+      { id: "01", title: "生詞簡報製作提示詞生成器", desc: "輸入詞彙、詞性與等級，產出結構化簡報 Prompt。", tier: "core", stack: "html", url: "./vocab-prompt/" },
+      { id: "02", title: "語法點簡報製作提示詞生成器", desc: "整合句型公式、例句與偏誤對比，一鍵複製指令。", tier: "core", stack: "html", url: "./grammar-prompt/" },
+      { id: "03", title: "生詞示意表徵圖生成器", desc: "產出低干擾、高辨識度的課室視覺提示詞與預覽。", tier: "core", stack: "html", url: "./visual-cue/" },
+      { id: "04", title: "生詞示意短影片腳本器", desc: "規劃 20 秒情境分鏡、旁白與字幕時間軸。", tier: "core", stack: "streamlit", url: "https://your-app.streamlit.app" },
+      { id: "05", title: "教材比對與等級查詢器", desc: "對照詞彙分級與課本收錄差異，輔助備課選詞。", tier: "core", stack: "streamlit", url: "https://your-app.streamlit.app" },
+      { id: "06", title: "Information Gap 工作單生成器", desc: "自動產出 A/B 雙版缺漏資訊與課堂引導問句。", tier: "core", stack: "streamlit", url: "https://your-app.streamlit.app" },
+      { id: "07", title: "偏誤診斷與回饋句庫（自創 A）", desc: "針對 L2 寫作/口說母語干擾，生成分層回饋。", tier: "adv", stack: "streamlit", url: "https://your-app.streamlit.app" },
+      { id: "08", title: "漢字部件拆解聯想卡（自創 B）", desc: "依形旁聲旁分組，建立易混淆字辨析練習。", tier: "adv", stack: "html", url: "./hanzi-cards/" },
+      { id: "09", title: "跨文化語用情境模擬器（自創 C）", desc: "對照直譯與自然華語表達，降低社交失誤。", tier: "adv", stack: "streamlit", url: "https://your-app.streamlit.app" }
+    ];
+
+    const grid = document.getElementById("grid");
+    const buttons = document.querySelectorAll("button.filter");
+
+    function render(filter = "all") {
+      grid.innerHTML = "";
+      tools
+        .filter(t => filter === "all" || t.tier === filter || t.stack === filter)
+        .forEach(t => {
+          const el = document.createElement("article");
+          el.className = "card";
+          el.innerHTML = `
+            <div>
+              <div class="badges">
+                <span class="badge">#${t.id}</span>
+                <span class="badge">${t.tier === "core" ? "基礎必備" : "進階自創"}</span>
+                <span class="badge">${t.stack === "html" ? "GitHub HTML" : "Streamlit"}</span>
+              </div>
+              <h2>${t.title}</h2>
+              <p>${t.desc}</p>
+            </div>
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer">開啟工具 →</a>
+          `;
+          grid.appendChild(el);
+        });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.filter);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

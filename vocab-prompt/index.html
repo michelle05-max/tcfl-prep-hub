@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>生詞簡報製作提示詞生成器</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --accent: #1d5c4b;
+      --accent-hover: #154538;
+      --border: #dfe4e1;
+      --input-bg: #fcfcfb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 92px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      margin: 0;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: #eef3f0;
+      color: var(--accent);
+    }
+    .btn-secondary:hover { background: #e1ebe5; }
+    .output-box {
+      width: 100%;
+      min-height: 360px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-left: auto;
+      align-self: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back-link" href="../">← 返回整合首頁</a>
+    <h1>生詞簡報製作提示詞生成器</h1>
+    <p class="subtitle">輸入目標詞彙與等級，一鍵產生適合丟給 AI 製作華語教學投影片的結構化提示詞。</p>
+
+    <div class="grid">
+      <section class="panel" aria-label="參數設定">
+        <div class="field">
+          <label for="words">目標生詞（每行一個，可附詞性或簡短註解）</label>
+          <textarea id="words" placeholder="例如：&#10;習慣 (N./V.)&#10;堅持 (V.)&#10;環境 (N.)">習慣 (N./V.)
+堅持 (V.)
+環境 (N.)</textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="level">學習者等級（TBCL / TOCFL / CEFR）</label>
+            <select id="level">
+              <option value="第 1 級 / 準備級 (Pre-A1)">第 1 級 / 準備級 (Pre-A1)</option>
+              <option value="第 2 級 / 入門級 (A1)">第 2 級 / 入門級 (A1)</option>
+              <option value="第 3 級 / 基礎級 (A2)" selected>第 3 級 / 基礎級 (A2)</option>
+              <option value="第 4 級 / 進階級 (B1)">第 4 級 / 進階級 (B1)</option>
+              <option value="第 5 級 / 高階級 (B2)">第 5 級 / 高階級 (B2)</option>
+              <option value="第 6-7 級 / 流利精通級 (C1-C2)">第 6-7 級 / 流利精通級 (C1-C2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phonetic">標音方式</label>
+            <select id="phonetic">
+              <option value="漢語拼音" selected>漢語拼音</option>
+              <option value="注音符號">注音符號</option>
+              <option value="拼音＋注音雙標示">拼音＋注音雙標示</option>
+              <option value="不標音（中高階用）">不標音（中高階用）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="theme">課文主題／生活情境</label>
+            <input type="text" id="theme" value="校園生活與日常習慣" placeholder="例如：點餐、旅遊問路、租屋" />
+          </div>
+          <div class="field">
+            <label for="slides">每詞投影片頁數</label>
+            <select id="slides">
+              <option value="1 頁（精簡版：音義例句整合）">1 頁（精簡版）</option>
+              <option value="2 頁（標準版：導入＋練習）" selected>2 頁（標準版）</option>
+              <option value="3 頁（完整版：導入＋搭配詞＋產出任務）">3 頁（完整版）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="l1">學習者背景／翻譯需求</label>
+          <select id="l1">
+            <option value="附簡短英文釋義（僅作為輔助）" selected>附簡短英文釋義</option>
+            <option value="全華語解釋（以簡易詞彙釋義）">全華語解釋</option>
+            <option value="附日文釋義">附日文釋義</option>
+            <option value="附越南文釋義">附越南文釋義</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>簡報必備元素</label>
+          <div class="checks">
+            <label><input type="checkbox" class="opt" value="常見搭配詞（Collocations）" checked /> 常見搭配詞</label>
+            <label><input type="checkbox" class="opt" value="易混淆近義詞對比" checked /> 近義詞對比</label>
+            <label><input type="checkbox" class="opt" value="生詞示意圖繪圖提示詞（Image Prompt）" checked /> 示意圖提示詞</label>
+            <label><input type="checkbox" class="opt" value="互動式填空與造句練習" checked /> 互動練習題</label>
+            <label><input type="checkbox" class="opt" value="講者備忘稿（教師提問引導語）" /> 教師提問備忘稿</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="generateBtn">產生提示詞</button>
+          <button type="button" class="btn-secondary" id="clearBtn">清空欄位</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="生成結果">
+        <label for="output">生成的 AI 提示詞</label>
+        <textarea id="output" class="output-box" readonly placeholder="點擊左側「產生提示詞」後會顯示於此..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="copyBtn">一鍵複製提示詞</button>
+          <span class="status" id="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const elWords = document.getElementById("words");
+    const elLevel = document.getElementById("level");
+    const elPhonetic = document.getElementById("phonetic");
+    const elTheme = document.getElementById("theme");
+    const elSlides = document.getElementById("slides");
+    const elL1 = document.getElementById("l1");
+    const elOutput = document.getElementById("output");
+    const elStatus = document.getElementById("status");
+
+    function buildPrompt() {
+      const words = elWords.value.trim() || "（尚未填入生詞）";
+      const opts = Array.from(document.querySelectorAll(".opt:checked")).map(c => `- ${c.value}`).join("\n") || "- 基本音義與例句";
+
+      const prompt = `請擔任專業的對外華語（TCFL/TCSL）教材設計師，為我規劃一份「生詞教學簡報大綱」。
+
+【教學對象與規格】
+- 目標等級：${elLevel.value}
+- 標音方式：${elPhonetic.value}
+- 語言要求：一律使用繁體中文，例句與解釋請盡量控制在目標等級以下，避免使用超綱詞彙。
+- 釋義語言：${elL1.value}
+- 課文情境：${elTheme.value.trim() || "日常生活"}
+- 簡報篇幅：每個生詞安排 ${elSlides.value}
+
+【目標生詞清單】
+${words}
+
+【每頁簡報請包含以下元素】
+${opts}
+
+【輸出格式要求】
+1. 先提供 1 頁「課程封面與暖身提問」設計。
+2. 依序輸出每個生詞的投影片內容，請明確標示「頁次標題、版面重點文字（精簡適合投影）、例句、視覺建議」。
+3. 最後附加 1 頁「綜合複習活動（如情境對話或分組口說任務）」。
+4. 若有建議的示意圖，請直接提供可複製給繪圖 AI 使用的英文 Image Prompt（風格要求：清晰、低干擾、文化中立、無多餘文字）。`;
+
+      elOutput.value = prompt;
+      elStatus.textContent = "";
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", buildPrompt);
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      elWords.value = "";
+      elTheme.value = "";
+      elOutput.value = "";
+      elStatus.textContent = "已清空";
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!elOutput.value.trim()) {
+        buildPrompt();
+      }
+      try {
+        await navigator.clipboard.writeText(elOutput.value);
+        elStatus.textContent = "已複製到剪貼簿！";
+      } catch {
+        elOutput.select();
+        document.execCommand("copy");
+        elStatus.textContent = "已複製到剪貼簿！";
+      }
+      setTimeout(() => { elStatus.textContent = ""; }, 2500);
+    });
+
+    buildPrompt();
+  </script>
+</body>
+</html>
